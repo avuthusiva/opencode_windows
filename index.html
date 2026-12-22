@@ -16,12 +16,12 @@
   </header>
 
   <main class="container">
-    <section class="instructions" aria-label="Instructions">
+    <section class="instructions" id="instructions" aria-label="Instructions">
       <h2>Instructions</h2>
       <ul>
         <li>Choose <strong>one</strong> option for each of the 5 questions.</li>
-        <li>Click <strong>Submit</strong> to see your score.</li>
-        <li>Changing an answer lets you submit again.</li>
+        <li>Click <strong>Submit</strong> to see your result.</li>
+        <li>After submitting, refresh the page to try again.</li>
       </ul>
     </section>
 
@@ -94,9 +94,9 @@
       <div class="actions">
         <button type="submit" id="submit-btn" class="btn btn-primary">Submit</button>
       </div>
-
-      <div id="result" class="result" role="status" aria-live="polite" hidden></div>
     </form>
+
+    <section id="result" class="result result-screen" role="status" aria-live="polite" hidden></section>
   </main>
 
   <footer class="footer">

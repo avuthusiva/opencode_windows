@@ -10,12 +10,8 @@ const ANSWER_KEY = {
 const TOTAL_QUESTIONS = 5;
 
 const form = document.getElementById("exam-form");
+const instructions = document.getElementById("instructions");
 const resultBox = document.getElementById("result");
-
-function clearFeedback() {
-  resultBox.hidden = true;
-  resultBox.textContent = "";
-}
 
 function checkAnswers() {
   let score = 0;
@@ -30,29 +26,31 @@ function checkAnswers() {
 
   const percent = Math.round((score / TOTAL_QUESTIONS) * 100);
 
+  // Hide the question paper and show only the result
+  instructions.hidden = true;
+  form.hidden = true;
+
   resultBox.hidden = false;
   resultBox.innerHTML = "";
 
-  const scoreLine = document.createElement("div");
-  scoreLine.textContent = `Correct answers: ${score} / ${TOTAL_QUESTIONS}`;
+  const heading = document.createElement("h2");
+  heading.textContent = "Your Result";
 
-  const percentLine = document.createElement("small");
+  const marksLine = document.createElement("p");
+  marksLine.className = "result-marks";
+  marksLine.textContent = `Marks Obtained: ${score} / ${TOTAL_QUESTIONS}`;
+
+  const percentLine = document.createElement("p");
+  percentLine.className = "result-percent";
   percentLine.textContent = `Percentage: ${percent}%`;
 
-  resultBox.appendChild(scoreLine);
+  resultBox.appendChild(heading);
+  resultBox.appendChild(marksLine);
   resultBox.appendChild(percentLine);
-  resultBox.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  resultBox.scrollIntoView({ behavior: "smooth", block: "center" });
 }
 
 form.addEventListener("submit", (event) => {
   event.preventDefault();
   checkAnswers();
-});
-
-// If the student changes an answer after submitting, hide the old result
-// so they can submit again for a fresh score.
-form.addEventListener("change", () => {
-  if (!resultBox.hidden) {
-    clearFeedback();
-  }
 });
