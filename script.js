@@ -47,8 +47,7 @@ async function loadExamQuestions() {
   try {
     const res = await fetch(`/api/exam-questions/${encodeURIComponent(hallTicket)}`);
     if (!res.ok) {
-      alert("Failed to load questions. Please log in again.");
-      window.location.href = "login.html";
+      window.location.href = "login.html?session=expired";
       return;
     }
 
