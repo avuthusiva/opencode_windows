@@ -13,6 +13,22 @@ const form = document.getElementById("exam-form");
 const instructions = document.getElementById("instructions");
 const resultBox = document.getElementById("result");
 
+const GRADE_SCALE = [
+  { grade: "A", range: "70% and above" },
+  { grade: "B", range: "60% to 69%" },
+  { grade: "C", range: "50% to 59%" },
+  { grade: "D", range: "35% to 49%" },
+  { grade: "Fail", range: "Below 35%" }
+];
+
+function getGrade(percent) {
+  if (percent >= 70) return "A";
+  if (percent >= 60) return "B";
+  if (percent >= 50) return "C";
+  if (percent >= 35) return "D";
+  return "Fail";
+}
+
 function checkAnswers() {
   let score = 0;
 
@@ -25,6 +41,7 @@ function checkAnswers() {
   });
 
   const percent = Math.round((score / TOTAL_QUESTIONS) * 100);
+  const grade = getGrade(percent);
 
   // Hide the question paper and show only the result
   instructions.hidden = true;
@@ -44,9 +61,52 @@ function checkAnswers() {
   percentLine.className = "result-percent";
   percentLine.textContent = `Percentage: ${percent}%`;
 
+  const gradeLine = document.createElement("p");
+  gradeLine.className = "result-grade";
+  gradeLine.textContent = `Grade: ${grade}`;
+
+  const scale = document.createElement("table");
+  scale.className = "grade-scale";
+
+  const caption = document.createElement("caption");
+  caption.textContent = "Grade Scale";
+  scale.appendChild(caption);
+
+  const thead = document.createElement("thead");
+  const headRow = document.createElement("tr");
+  ["Grade", "Percentage"].forEach((text) => {
+    const th = document.createElement("th");
+    th.scope = "col";
+    th.textContent = text;
+    headRow.appendChild(th);
+  });
+  thead.appendChild(headRow);
+  scale.appendChild(thead);
+
+  const tbody = document.createElement("tbody");
+  GRADE_SCALE.forEach((item) => {
+    const tr = document.createElement("tr");
+    if (item.grade === grade) {
+      tr.className = "current-grade";
+    }
+
+    const gradeCell = document.createElement("td");
+    gradeCell.textContent = item.grade;
+
+    const rangeCell = document.createElement("td");
+    rangeCell.textContent = item.range;
+
+    tr.appendChild(gradeCell);
+    tr.appendChild(rangeCell);
+    tbody.appendChild(tr);
+  });
+  scale.appendChild(tbody);
+
   resultBox.appendChild(heading);
   resultBox.appendChild(marksLine);
   resultBox.appendChild(percentLine);
+  resultBox.appendChild(gradeLine);
+  resultBox.appendChild(scale);
   resultBox.scrollIntoView({ behavior: "smooth", block: "center" });
 }
 

@@ -48,7 +48,9 @@ on the page itself.
 
 - Opens in browser with no errors (F12 console clean).
 - 5 questions, each with 4 options; only one option selectable per question.
-- Submit hides instructions and questions, then shows: "Marks Obtained: X / 5" and "Percentage: Y%".
+- Submit hides instructions and questions, then shows: "Marks Obtained: X / 5", "Percentage: Y%", and the grade.
+- Grade rule: >= 70% = A, 60–69% = B, 50–59% = C, 35–49% = D, below 35% = Fail.
+- The result also shows the full grade scale, with the student's grade highlighted.
 - No per-question right/wrong highlighting is shown.
 - Submit clearly shows 0 / 5 if no answers are selected.
 - Refreshing the page restarts the test.
