@@ -10,8 +10,8 @@ Build a simple "Exam Paper" web page where:
 1. The page shows an exam title and instructions.
 2. It displays 5 multiple-choice questions (one question at a time or all together).
 3. The user picks one option per question.
-4. Clicking **Submit** shows the score and marks right/wrong.
-5. Changing an answer clears old feedback so the user can submit again.
+4. Clicking **Submit** shows only how many questions were answered correctly and the percentage.
+5. Changing an answer clears old result so the user can submit again.
 
 ## Exam content (Class 10 Mathematics — 5 MCQs)
 
@@ -48,9 +48,10 @@ on the page itself.
 
 - Opens in browser with no errors (F12 console clean).
 - 5 questions, each with 4 options; only one option selectable per question.
-- Submit shows: "Score: X / 5" and highlights correct/incorrect.
+- Submit shows: "Correct answers: X / 5" and "Percentage: Y%".
+- No per-question right/wrong highlighting is shown.
 - Submit clearly shows 0 / 5 if no answers are selected.
-- Changing an answer clears old feedback so the user can submit again.
+- Changing an answer clears old result so the user can submit again.
 - No external libraries needed (plain HTML, CSS, JS).
 
 ## How to run

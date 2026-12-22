@@ -167,35 +167,6 @@ body {
   background: #eef2ff;
 }
 
-/* Feedback states */
-.question.correct {
-  border-color: var(--correct-border);
-  box-shadow: 0 0 0 1px var(--correct-border);
-}
-
-.question.incorrect {
-  border-color: var(--wrong-border);
-  box-shadow: 0 0 0 1px var(--wrong-border);
-}
-
-.question.unanswered {
-  border-color: #d9a441;
-  box-shadow: 0 0 0 1px #d9a441;
-}
-
-.option.answer-correct {
-  border-color: var(--correct-border);
-  background: var(--correct-bg);
-  color: var(--correct-ink);
-  font-weight: 600;
-}
-
-.option.answer-wrong {
-  border-color: var(--wrong-border);
-  background: var(--wrong-bg);
-  color: var(--wrong-ink);
-}
-
 /* Buttons */
 .actions {
   display: flex;
@@ -252,18 +223,6 @@ body {
   background: #eef2ff;
   border: 1px solid #c9d5ff;
   color: var(--primary-dark);
-}
-
-.result.pass {
-  background: var(--correct-bg);
-  border-color: #a9e0c4;
-  color: var(--correct-ink);
-}
-
-.result.needs-work {
-  background: var(--wrong-bg);
-  border-color: #f3b9b9;
-  color: var(--wrong-ink);
 }
 
 .result small {

@@ -13,85 +13,34 @@ const form = document.getElementById("exam-form");
 const resultBox = document.getElementById("result");
 
 function clearFeedback() {
-  document.querySelectorAll(".question").forEach((fieldset) => {
-    fieldset.classList.remove("correct", "incorrect", "unanswered");
-  });
-  document.querySelectorAll(".option").forEach((label) => {
-    label.classList.remove("answer-correct", "answer-wrong");
-  });
   resultBox.hidden = true;
   resultBox.textContent = "";
-  resultBox.classList.remove("pass", "needs-work");
 }
 
 function checkAnswers() {
   let score = 0;
-  let unanswered = 0;
 
   document.querySelectorAll(".question").forEach((fieldset) => {
     const name = fieldset.dataset.question;
     const selected = form.querySelector(`input[name="${name}"]:checked`);
-    const correct = ANSWER_KEY[name];
-
-    fieldset.classList.remove("correct", "incorrect", "unanswered");
-    fieldset.querySelectorAll(".option").forEach((label) => {
-      label.classList.remove("answer-correct", "answer-wrong");
-    });
-
-    // Highlight the correct option so the student can learn from it
-    const correctLabel = fieldset.querySelector(
-      `.option[data-option="${correct}"]`
-    );
-    if (correctLabel) {
-      correctLabel.classList.add("answer-correct");
-    }
-
-    if (!selected) {
-      unanswered += 1;
-      fieldset.classList.add("unanswered");
-      return;
-    }
-
-    if (selected.value === correct) {
+    if (selected && selected.value === ANSWER_KEY[name]) {
       score += 1;
-      fieldset.classList.add("correct");
-    } else {
-      fieldset.classList.add("incorrect");
-      const wrongLabel = selected.closest(".option");
-      if (wrongLabel) {
-        wrongLabel.classList.add("answer-wrong");
-      }
     }
   });
 
   const percent = Math.round((score / TOTAL_QUESTIONS) * 100);
+
   resultBox.hidden = false;
-  resultBox.classList.remove("pass", "needs-work");
-
-  if (score >= 3) {
-    resultBox.classList.add("pass");
-  } else {
-    resultBox.classList.add("needs-work");
-  }
-
   resultBox.innerHTML = "";
 
   const scoreLine = document.createElement("div");
-  scoreLine.textContent = `Score: ${score} / ${TOTAL_QUESTIONS} (${percent}%)`;
+  scoreLine.textContent = `Correct answers: ${score} / ${TOTAL_QUESTIONS}`;
 
-  const note = document.createElement("small");
-  if (unanswered > 0) {
-    note.textContent = `You left ${unanswered} question${unanswered > 1 ? "s" : ""} unanswered. Green shows the correct answer.`;
-  } else if (score === TOTAL_QUESTIONS) {
-    note.textContent = "Excellent! All answers are correct.";
-  } else if (score >= 3) {
-    note.textContent = "Good work! Review the red questions and try again.";
-  } else {
-    note.textContent = "Keep practising. Green highlights show the correct answers.";
-  }
+  const percentLine = document.createElement("small");
+  percentLine.textContent = `Percentage: ${percent}%`;
 
   resultBox.appendChild(scoreLine);
-  resultBox.appendChild(note);
+  resultBox.appendChild(percentLine);
   resultBox.scrollIntoView({ behavior: "smooth", block: "nearest" });
 }
 
@@ -100,11 +49,10 @@ form.addEventListener("submit", (event) => {
   checkAnswers();
 });
 
-// If the student changes an answer after checking, clear old feedback
-// so they can click "Check Answers" again for a fresh score.
+// If the student changes an answer after submitting, hide the old result
+// so they can submit again for a fresh score.
 form.addEventListener("change", () => {
   if (!resultBox.hidden) {
     clearFeedback();
   }
 });
-
