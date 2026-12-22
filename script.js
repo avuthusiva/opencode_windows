@@ -7,7 +7,7 @@ const timerLabel = document.getElementById("timer-label");
 const timerValue = document.getElementById("timer-value");
 const submitBtn = document.getElementById("submit-btn");
 
-const EXAM_DURATION_SECONDS = 120; // 2 minutes
+const EXAM_DURATION_SECONDS = 1200; // 20 minutes
 let timerId = null;
 let isSubmitting = false;
 let examCompleted = false;
@@ -76,7 +76,8 @@ function renderQuestions(questionsList) {
     if (qObj.topic) {
       const topicTag = document.createElement("p");
       topicTag.className = "topic-tag";
-      topicTag.textContent = `Topic: ${qObj.topic}`;
+      const complexityLabel = qObj.complexity ? `<span class="complexity complexity-${qObj.complexity.toLowerCase()}">${qObj.complexity}</span> · ` : "";
+      topicTag.innerHTML = `${complexityLabel}Topic: ${qObj.topic}`;
       fieldset.appendChild(topicTag);
     }
 

@@ -57,7 +57,7 @@ on the page itself.
 
 ## Timer
 
-- 2 minutes (120 seconds) once questions load.
+- 20 minutes (1200 seconds) once questions load.
 - Countdown shown in the top-right corner (`Time Left`), turns red in the last 30 seconds.
 - When time reaches `00:00`, the exam locks and auto-submits the answers filled so far.
 
