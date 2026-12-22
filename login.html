@@ -11,66 +11,108 @@
   <header class="hero">
     <div class="hero-inner">
       <span class="badge">Class 10 · Mathematics</span>
-      <h1>Student Login</h1>
-      <p class="subtitle">Provide your details to start the practice test.</p>
+      <h1>Practice Test Portal</h1>
+      <p class="subtitle">Sign up or log in to start your exam.</p>
     </div>
   </header>
 
   <main class="container">
-    <section class="login-card" aria-label="Student login">
-      <form id="login-form" novalidate>
-        <div class="form-field">
-          <label for="student-name">Full Name</label>
-          <input type="text" id="student-name" name="student-name" placeholder="John Doe" required />
+    <section class="login-card" aria-label="Student authentication">
+      <div class="auth-tabs" role="tablist">
+        <button role="tab" id="tab-login" class="auth-tab active" aria-selected="true" aria-controls="panel-login">Login</button>
+        <button role="tab" id="tab-signup" class="auth-tab" aria-selected="false" aria-controls="panel-signup">Sign Up</button>
+      </div>
+
+      <div class="tab-panels">
+        <!-- LOGIN PANEL -->
+        <div role="tabpanel" id="panel-login" class="tab-panel active" aria-labelledby="tab-login">
+          <form id="login-form" novalidate>
+            <div class="form-field">
+              <label for="login-hall-ticket">Hall Ticket Number</label>
+              <input type="text" id="login-hall-ticket" name="hall-ticket" placeholder="HT12345" required autocomplete="username" />
+              <p class="field-hint">Min. 5 characters</p>
+            </div>
+
+            <div class="form-field">
+              <label for="login-password">Password</label>
+              <input type="password" id="login-password" name="password" placeholder="Enter your password" required autocomplete="current-password" />
+            </div>
+
+            <p id="login-error" class="login-error" role="alert" hidden></p>
+
+            <div class="actions">
+              <button type="submit" class="btn btn-primary">Start Test</button>
+            </div>
+          </form>
         </div>
 
-        <div class="form-field">
-          <label for="hall-ticket">Hall Ticket Number</label>
-          <input type="text" id="hall-ticket" name="hall-ticket" placeholder="HT12345" required />
-          <p class="field-hint">Min. 5 characters</p>
+        <!-- SIGNUP PANEL -->
+        <div role="tabpanel" id="panel-signup" class="tab-panel" aria-labelledby="tab-signup" hidden>
+          <form id="signup-form" novalidate>
+            <div class="form-field">
+              <label for="signup-name">Full Name</label>
+              <input type="text" id="signup-name" name="name" placeholder="John Doe" required autocomplete="name" />
+            </div>
+
+            <div class="form-field">
+              <label for="signup-hall-ticket">Hall Ticket Number</label>
+              <input type="text" id="signup-hall-ticket" name="hall-ticket" placeholder="HT12345" required autocomplete="username" />
+              <p class="field-hint">Min. 5 characters</p>
+            </div>
+
+            <div class="form-field">
+              <label for="signup-email">Email ID</label>
+              <input type="email" id="signup-email" name="email" placeholder="john@example.com" required autocomplete="email" />
+            </div>
+
+            <div class="form-field">
+              <label for="signup-password">Password</label>
+              <input type="password" id="signup-password" name="password" placeholder="Min. 6 characters" required autocomplete="new-password" minlength="6" />
+            </div>
+
+            <div class="form-field">
+              <label for="signup-confirm-password">Confirm Password</label>
+              <input type="password" id="signup-confirm-password" name="confirm-password" placeholder="Re-enter password" required autocomplete="new-password" />
+            </div>
+
+            <p id="signup-error" class="login-error" role="alert" hidden></p>
+
+            <div class="actions">
+              <button type="submit" class="btn btn-primary">Create Account</button>
+            </div>
+          </form>
         </div>
+      </div>
 
-        <div class="form-field">
-          <label for="email-id">Email ID</label>
-          <input type="email" id="email-id" name="email-id" placeholder="john@example.com" required />
-        </div>
+      <div class="exam-details">
+        <h2>Exam Details</h2>
+        <dl>
+          <dt>Questions to answer</dt>
+          <dd>25 MCQs (9 Simple, 8 Medium, 8 Hard)</dd>
+          <dt>Marks per question</dt>
+          <dd>1 mark</dd>
+          <dt>Negative marking</dt>
+          <dd>0.33 per wrong answer</dd>
+          <dt>Time limit</dt>
+          <dd>20 minutes (auto-submits)</dd>
+          <dt>Total marks</dt>
+          <dd>25 marks</dd>
+        </dl>
 
-        <p id="login-error" class="login-error" role="alert" hidden></p>
-
-        <div class="exam-details">
-          <h2>Exam Details</h2>
-          <dl>
-            <dt>Questions to answer</dt>
-            <dd>25 MCQs</dd>
-            <dt>Marks per question</dt>
-            <dd>1 mark</dd>
-            <dt>Negative marking</dt>
-            <dd>0.33 per wrong answer</dd>
-            <dt>Time limit</dt>
-            <dd>20 minutes (auto-submits)</dd>
-            <dt>Total marks</dt>
-            <dd>25 marks</dd>
-          </dl>
-
-          <table class="grade-scale">
-            <caption>Grade Details</caption>
-            <thead>
-              <tr><th scope="col">Grade</th><th scope="col">Percentage</th></tr>
-            </thead>
-            <tbody>
-              <tr><td>A</td><td>70% and above</td></tr>
-              <tr><td>B</td><td>60% to 69%</td></tr>
-              <tr><td>C</td><td>50% to 59%</td></tr>
-              <tr><td>D</td><td>35% to 49%</td></tr>
-              <tr><td>Fail</td><td>Below 35%</td></tr>
-            </tbody>
-          </table>
-        </div>
-
-        <div class="actions">
-          <button type="submit" class="btn btn-primary">Start Test</button>
-        </div>
-      </form>
+        <table class="grade-scale">
+          <caption>Grade Details</caption>
+          <thead>
+            <tr><th scope="col">Grade</th><th scope="col">Percentage</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>A</td><td>70% and above</td></tr>
+            <tr><td>B</td><td>60% to 69%</td></tr>
+            <tr><td>C</td><td>50% to 59%</td></tr>
+            <tr><td>D</td><td>35% to 49%</td></tr>
+            <tr><td>Fail</td><td>Below 35%</td></tr>
+          </tbody>
+        </table>
+      </div>
     </section>
   </main>
 

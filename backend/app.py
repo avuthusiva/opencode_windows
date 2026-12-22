@@ -7,14 +7,18 @@ from fractions import Fraction
 
 import duckdb
 import uvicorn
-from fastapi import FastAPI, HTTPException
+from fastapi import FastAPI, HTTPException, status
 from fastapi.staticfiles import StaticFiles
+from passlib.context import CryptContext
 from pydantic import BaseModel, EmailStr, Field
 
 app = FastAPI(title="Exam Paper API — 10k Multi-Topic, 3-Level Question Bank")
 
 BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DB_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "exam_data.duckdb")
+
+# Password hashing
+pwd_context = CryptContext(schemes=["bcrypt"], deprecated="auto")
 
 TOTAL_QUESTIONS = 25
 WRONG_PENALTY = 0.33
@@ -637,7 +641,8 @@ def init_db():
         CREATE TABLE IF NOT EXISTS students (
             hall_ticket VARCHAR PRIMARY KEY,
             name VARCHAR,
-            email VARCHAR
+            email VARCHAR,
+            password_hash VARCHAR NOT NULL
         )
     """)
     con.execute("""
@@ -709,10 +714,16 @@ init_db()
 # ---------------------------------------------------------------------------
 # Request models
 # ---------------------------------------------------------------------------
-class LoginRequest(BaseModel):
+class SignupRequest(BaseModel):
     name: str = Field(..., min_length=1)
     hall_ticket: str = Field(..., min_length=5)
     email: EmailStr
+    password: str = Field(..., min_length=6)
+
+
+class LoginRequest(BaseModel):
+    hall_ticket: str = Field(..., min_length=5)
+    password: str
 
 
 class SubmitExamRequest(BaseModel):
@@ -723,14 +734,49 @@ class SubmitExamRequest(BaseModel):
 # ---------------------------------------------------------------------------
 # API endpoints
 # ---------------------------------------------------------------------------
+@app.post("/api/signup")
+def signup(data: SignupRequest):
+    con = get_connection()
+    try:
+        # Check if hall_ticket already exists
+        existing = con.execute(
+            "SELECT hall_ticket FROM students WHERE hall_ticket = ?",
+            [data.hall_ticket]
+        ).fetchone()
+        if existing:
+            raise HTTPException(status_code=400, detail="Hall ticket already registered")
+
+        password_hash = pwd_context.hash(data.password)
+        con.execute(
+            "INSERT INTO students (hall_ticket, name, email, password_hash) VALUES (?, ?, ?, ?)",
+            [data.hall_ticket, data.name, data.email, password_hash],
+        )
+        return {"status": "success", "message": "Account created successfully"}
+    except HTTPException:
+        raise
+    except Exception as e:
+        raise HTTPException(status_code=400, detail=f"Error: {e}")
+    finally:
+        con.close()
+
+
 @app.post("/api/login")
 def login(data: LoginRequest):
     con = get_connection()
     try:
-        con.execute(
-            "INSERT OR REPLACE INTO students (hall_ticket, name, email) VALUES (?, ?, ?)",
-            [data.hall_ticket, data.name, data.email],
-        )
+        # Verify user exists and password matches
+        user = con.execute(
+            "SELECT name, password_hash FROM students WHERE hall_ticket = ?",
+            [data.hall_ticket]
+        ).fetchone()
+
+        if not user or not pwd_context.verify(data.password, user[1]):
+            raise HTTPException(
+                status_code=401,
+                detail="Invalid hall ticket or password"
+            )
+
+        name = user[0]
 
         # 25 distinct topics, and a shuffled complexity mix of 9 Simple, 8 Medium, 8 Hard
         chosen_topics = [
@@ -759,8 +805,10 @@ def login(data: LoginRequest):
         )
         return {
             "status": "success",
-            "message": "Welcome! 25 questions (9 Simple, 8 Medium, 8 Hard) from 25 topics allocated.",
+            "message": f"Welcome, {name}! 25 questions (9 Simple, 8 Medium, 8 Hard) from 25 topics allocated.",
         }
+    except HTTPException:
+        raise
     except Exception as e:
         raise HTTPException(status_code=400, detail=f"Error: {e}")
     finally:
