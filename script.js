@@ -12,6 +12,15 @@ const TOTAL_QUESTIONS = 5;
 const form = document.getElementById("exam-form");
 const instructions = document.getElementById("instructions");
 const resultBox = document.getElementById("result");
+const studentChip = document.getElementById("student-chip");
+
+const studentName =
+  new URLSearchParams(window.location.search).get("name")?.trim() || "";
+
+if (studentName) {
+  studentChip.textContent = `Student: ${studentName}`;
+  studentChip.hidden = false;
+}
 
 const GRADE_SCALE = [
   { grade: "A", range: "70% and above" },
@@ -60,6 +69,11 @@ function checkAnswers() {
 
   const heading = document.createElement("h2");
   heading.textContent = "Your Result";
+
+  const studentLine = document.createElement("p");
+  studentLine.className = "result-student";
+  studentLine.textContent = studentName ? `Student: ${studentName}` : "Student";
+  studentLine.hidden = !studentName;
 
   const greetingLine = document.createElement("p");
   greetingLine.className = "result-greeting";
@@ -115,6 +129,7 @@ function checkAnswers() {
   scale.appendChild(tbody);
 
   resultBox.appendChild(heading);
+  resultBox.appendChild(studentLine);
   resultBox.appendChild(greetingLine);
   resultBox.appendChild(marksLine);
   resultBox.appendChild(percentLine);

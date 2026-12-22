@@ -68,6 +68,17 @@ body {
   opacity: 0.92;
 }
 
+.student-chip {
+  display: inline-block;
+  margin: 14px 0 0;
+  background: rgba(255, 255, 255, 0.18);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 999px;
+  padding: 4px 14px;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
 /* Layout */
 .container {
   max-width: 860px;
@@ -97,6 +108,88 @@ body {
   padding-left: 20px;
   color: var(--muted);
   font-size: 0.95rem;
+}
+
+/* Login page */
+.login-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 26px 28px 28px;
+  box-shadow: 0 10px 30px rgba(28, 36, 52, 0.08);
+}
+
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 18px;
+}
+
+.form-field label {
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+.form-field input {
+  padding: 12px 14px;
+  border: 1.5px solid var(--border);
+  border-radius: 10px;
+  font: inherit;
+  font-size: 1rem;
+  color: var(--ink);
+  background: #fff;
+}
+
+.form-field input:focus {
+  outline: 3px solid #9db4ff;
+  outline-offset: 1px;
+  border-color: var(--primary);
+}
+
+.login-error {
+  margin: 0;
+  color: var(--wrong-ink);
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.exam-details {
+  margin: 20px 0 22px;
+  padding: 18px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: #f8faff;
+}
+
+.exam-details h2 {
+  margin: 0 0 12px;
+  font-size: 0.95rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--primary-dark);
+}
+
+.exam-details dl {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 8px 14px;
+  margin: 0 0 16px;
+  font-size: 0.95rem;
+}
+
+.exam-details dt {
+  color: var(--muted);
+}
+
+.exam-details dd {
+  margin: 0;
+  font-weight: 700;
+  text-align: right;
+}
+
+.login-card .grade-scale {
+  max-width: 100%;
 }
 
 .instructions li + li {
@@ -240,6 +333,13 @@ body {
   margin: 0 0 8px;
   font-size: 1.35rem;
   color: var(--ink);
+}
+
+.result-student {
+  margin: 0 0 6px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--muted);
 }
 
 .result-greeting {

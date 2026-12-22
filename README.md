@@ -30,12 +30,21 @@ on the page itself.
 
 | File | Purpose |
 |---|---|
+| login.html | Student login page with exam and grade details |
+| login.js | Validates name and opens the exam page |
 | index.html | Page structure and content |
 | styles.css | Styling and layout |
 | script.js | Interactivity: checking answers and score |
 | README.md | Project explanation (this file) |
 | docs/notes.md | Your notes: what you tried, errors, fixes |
 | assets/ | Any images/icons |
+
+## Login flow
+
+1. Open `login.html`.
+2. Student enters their name, sees exam details (5 questions, total 5 marks, grade scale).
+3. Clicking **Start Test** opens `index.html` with the student name shown.
+4. On submit, the result screen shows the student name, marks, percentage, grade, greeting, and grade scale.
 
 ## Build order (one small step at a time)
 

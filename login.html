@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Student Login — Class 10 Mathematics</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="hero">
+    <div class="hero-inner">
+      <span class="badge">Class 10 · Mathematics</span>
+      <h1>Student Login</h1>
+      <p class="subtitle">Enter your name to start the practice test.</p>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="login-card" aria-label="Student login">
+      <form id="login-form" novalidate>
+        <div class="form-field">
+          <label for="student-name">Student Name</label>
+          <input
+            type="text"
+            id="student-name"
+            name="student-name"
+            placeholder="Enter your full name"
+            autocomplete="name"
+            required
+          />
+          <p id="name-error" class="login-error" role="alert" hidden>
+            Please enter your name to start the test.
+          </p>
+        </div>
+
+        <div class="exam-details">
+          <h2>Exam Details</h2>
+          <dl>
+            <dt>Questions to answer</dt>
+            <dd>5 (all questions)</dd>
+            <dt>Marks per question</dt>
+            <dd>1 mark</dd>
+            <dt>Total marks</dt>
+            <dd>5 marks</dd>
+          </dl>
+
+          <table class="grade-scale">
+            <caption>Grade Details</caption>
+            <thead>
+              <tr>
+                <th scope="col">Grade</th>
+                <th scope="col">Percentage</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>A</td>
+                <td>70% and above</td>
+              </tr>
+              <tr>
+                <td>B</td>
+                <td>60% to 69%</td>
+              </tr>
+              <tr>
+                <td>C</td>
+                <td>50% to 59%</td>
+              </tr>
+              <tr>
+                <td>D</td>
+                <td>35% to 49%</td>
+              </tr>
+              <tr>
+                <td>Fail</td>
+                <td>Below 35%</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="actions">
+          <button type="submit" class="btn btn-primary">Start Test</button>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>Practice test · Class 10 Mathematics</p>
+  </footer>
+
+  <script src="login.js"></script>
+</body>
+</html>
