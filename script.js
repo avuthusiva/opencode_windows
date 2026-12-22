@@ -73,13 +73,7 @@ function renderQuestions(questionsList) {
     legend.innerHTML = `<span class="qnum">Q${qObj.order}</span> ${qObj.question}`;
     fieldset.appendChild(legend);
 
-    if (qObj.topic) {
-      const topicTag = document.createElement("p");
-      topicTag.className = "topic-tag";
-      const complexityLabel = qObj.complexity ? `<span class="complexity complexity-${qObj.complexity.toLowerCase()}">${qObj.complexity}</span> · ` : "";
-      topicTag.innerHTML = `${complexityLabel}Topic: ${qObj.topic}`;
-      fieldset.appendChild(topicTag);
-    }
+    // Topic and complexity are stored in DB but not shown on the page
 
     const optionsDiv = document.createElement("div");
     optionsDiv.className = "options";

@@ -294,32 +294,6 @@ body {
   letter-spacing: 0.04em;
 }
 
-.complexity {
-  display: inline-block;
-  padding: 2px 8px;
-  border-radius: 6px;
-  font-size: 0.7rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.03em;
-  margin-right: 8px;
-}
-
-.complexity-simple {
-  background: #d4f6db;
-  color: #1b7c49;
-}
-
-.complexity-medium {
-  background: #fef3c7;
-  color: #b45309;
-}
-
-.complexity-hard {
-  background: #fdecec;
-  color: #b53030;
-}
-
 .options {
   display: grid;
   gap: 10px;
