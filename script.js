@@ -8,6 +8,7 @@ const ANSWER_KEY = {
 };
 
 const TOTAL_QUESTIONS = 5;
+const WRONG_PENALTY = 0.33;
 
 const form = document.getElementById("exam-form");
 const instructions = document.getElementById("instructions");
@@ -47,17 +48,26 @@ function getGreeting(percent) {
 }
 
 function checkAnswers() {
-  let score = 0;
+  let correct = 0;
+  let wrong = 0;
 
   document.querySelectorAll(".question").forEach((fieldset) => {
     const name = fieldset.dataset.question;
     const selected = form.querySelector(`input[name="${name}"]:checked`);
-    if (selected && selected.value === ANSWER_KEY[name]) {
-      score += 1;
+
+    if (!selected) {
+      return;
+    }
+
+    if (selected.value === ANSWER_KEY[name]) {
+      correct += 1;
+    } else {
+      wrong += 1;
     }
   });
 
-  const percent = Math.round((score / TOTAL_QUESTIONS) * 100);
+  const score = Number((correct - wrong * WRONG_PENALTY).toFixed(2));
+  const percent = Math.round((score / TOTAL_QUESTIONS) * 10000) / 100;
   const grade = getGrade(percent);
 
   // Hide the question paper and show only the result

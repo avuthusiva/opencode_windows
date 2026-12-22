@@ -39,10 +39,18 @@ on the page itself.
 | docs/notes.md | Your notes: what you tried, errors, fixes |
 | assets/ | Any images/icons |
 
+## Scoring
+
+- Each correct answer: +1 mark.
+- Each wrong answer: −0.33 marks.
+- Unanswered questions: 0 marks.
+- Percentage = (net marks / 5) × 100.
+- Grade is based on the percentage: >= 70 A, 60–69 B, 50–59 C, 35–49 D, below 35 Fail.
+
 ## Login flow
 
 1. Open `login.html`.
-2. Student enters their name, sees exam details (5 questions, total 5 marks, grade scale).
+2. Student enters their name, sees exam details (5 questions, total 5 marks, negative marking 0.33 per wrong answer, grade scale).
 3. Clicking **Start Test** opens `index.html` with the student name shown.
 4. On submit, the result screen shows the student name, marks, percentage, grade, greeting, and grade scale.
 
@@ -57,7 +65,8 @@ on the page itself.
 
 - Opens in browser with no errors (F12 console clean).
 - 5 questions, each with 4 options; only one option selectable per question.
-- Submit hides instructions and questions, then shows: "Marks Obtained: X / 5", "Percentage: Y%", and the grade.
+- Submit hides instructions and questions, then shows: "Marks Obtained: X / 5" (correct − 0.33 × wrong), "Percentage: Y%", and the grade.
+- Negative marking (0.33 per wrong answer) is shown on the login/home page and in the exam instructions.
 - Grade rule: >= 70% = A, 60–69% = B, 50–59% = C, 35–49% = D, below 35% = Fail.
 - The result also shows the full grade scale, with the student's grade highlighted.
 - A friendly greeting is shown based on the percentage (>=70 excellent, 60–69 very good, 50–59 good, 35–49 keep practising, below 35 don't give up).
