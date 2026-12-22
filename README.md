@@ -39,26 +39,34 @@ on the page itself.
 | docs/notes.md | Your notes: what you tried, errors, fixes |
 | assets/ | Any images/icons |
 
+## Current app (frontend + backend)
+
+- `backend/app.py`: FastAPI server + DuckDB database (`backend/exam_data.duckdb`).
+- 10,000 questions across 25 distinct Class 10 Maths topics, 400 per topic.
+- Each question has 4 unique options and exactly 1 correct answer.
+- At login, 25 distinct topics are chosen and 1 random question per topic is allocated.
+- Answers are stored in `student_answers` with a timestamp; final results in `submissions`.
+
 ## Scoring
 
 - Each correct answer: +1 mark.
 - Each wrong answer: −0.33 marks.
 - Unanswered questions: 0 marks.
-- Percentage = (net marks / 5) × 100.
-- Grade is based on the percentage: >= 70 A, 60–69 B, 50–59 C, 35–49 D, below 35 Fail.
+- Percentage = (net marks / 25) × 100.
+- Grade: >= 70 A, 60–69 B, 50–59 C, 35–49 D, below 35 Fail.
+
+## Timer
+
+- 2 minutes (120 seconds) once questions load.
+- Countdown shown in the top-right corner (`Time Left`), turns red in the last 30 seconds.
+- When time reaches `00:00`, the exam locks and auto-submits the answers filled so far.
 
 ## Login flow
 
-1. Open `login.html`.
-2. Student enters their name, sees exam details (5 questions, total 5 marks, negative marking 0.33 per wrong answer, grade scale).
-3. Clicking **Start Test** opens `index.html` with the student name shown.
-4. On submit, the result screen shows the student name, marks, percentage, grade, greeting, and grade scale.
-
-## Build order (one small step at a time)
-
-1. **HTML first** — title, instructions, 5 questions with 4 options each, and a Submit button.
-2. **CSS next** — clean layout, spacing, readable fonts, responsive on laptop/mobile.
-3. **JS last** — store correct answers, calculate score on click, display result.
+1. Open `http://127.0.0.1:8000/login.html`.
+2. Enter name, hall ticket (5+ chars), valid email; see exam details and grade scale.
+3. **Start Test** allocates 25 questions from 25 topics and opens `index.html`.
+4. Submit manually or let the 2-minute timer auto-submit; result shows marks, percentage, grade, greeting, and grade scale.
 4. **Git checkpoint** — after each working step, run `git status`, review diff, make a small commit.
 
 ## Acceptance Criteria

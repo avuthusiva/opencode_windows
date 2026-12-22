@@ -1,25 +1,22 @@
-// Correct answers for the 5 Class 10 Maths questions
-const ANSWER_KEY = {
-  q1: "A", // LCM = (a × b) / HCF = 1800 / 12 = 150
-  q2: "A", // x² − 5x + 6 = (x − 2)(x − 3) => x = 2, 3
-  q3: "A", // distance = √((4−2)² + (1−3)²) = √8
-  q4: "B", // sin 30° + cos 60° = 1/2 + 1/2 = 1
-  q5: "B"  // P(not E) = 1 − 0.65 = 0.35
-};
-
-const TOTAL_QUESTIONS = 5;
-const WRONG_PENALTY = 0.33;
-
 const form = document.getElementById("exam-form");
 const instructions = document.getElementById("instructions");
 const resultBox = document.getElementById("result");
 const studentChip = document.getElementById("student-chip");
+const timerBox = document.getElementById("timer-box");
+const timerLabel = document.getElementById("timer-label");
+const timerValue = document.getElementById("timer-value");
+const submitBtn = document.getElementById("submit-btn");
 
-const studentName =
-  new URLSearchParams(window.location.search).get("name")?.trim() || "";
+const EXAM_DURATION_SECONDS = 120; // 2 minutes
+let timerId = null;
+let isSubmitting = false;
+let examCompleted = false;
 
-if (studentName) {
-  studentChip.textContent = `Student: ${studentName}`;
+const studentName = sessionStorage.getItem("student_name") || "Student";
+const hallTicket = sessionStorage.getItem("hall_ticket") || "";
+
+if (studentName && hallTicket) {
+  studentChip.textContent = `Student: ${studentName} (${hallTicket})`;
   studentChip.hidden = false;
 }
 
@@ -31,14 +28,6 @@ const GRADE_SCALE = [
   { grade: "Fail", range: "Below 35%" }
 ];
 
-function getGrade(percent) {
-  if (percent >= 70) return "A";
-  if (percent >= 60) return "B";
-  if (percent >= 50) return "C";
-  if (percent >= 35) return "D";
-  return "Fail";
-}
-
 function getGreeting(percent) {
   if (percent >= 70) return "Excellent! You did a great job.";
   if (percent >= 60) return "Very good! Keep up the good work.";
@@ -47,30 +36,186 @@ function getGreeting(percent) {
   return "Don't give up! Review the questions and try again.";
 }
 
-function checkAnswers() {
-  let correct = 0;
-  let wrong = 0;
+// Fetch allocated 25 questions from backend API
+async function loadExamQuestions() {
+  if (!hallTicket) {
+    alert("Hall ticket not found. Please log in first.");
+    window.location.href = "login.html";
+    return;
+  }
 
-  document.querySelectorAll(".question").forEach((fieldset) => {
-    const name = fieldset.dataset.question;
-    const selected = form.querySelector(`input[name="${name}"]:checked`);
-
-    if (!selected) {
+  try {
+    const res = await fetch(`/api/exam-questions/${encodeURIComponent(hallTicket)}`);
+    if (!res.ok) {
+      alert("Failed to load questions. Please log in again.");
+      window.location.href = "login.html";
       return;
     }
 
-    if (selected.value === ANSWER_KEY[name]) {
-      correct += 1;
-    } else {
-      wrong += 1;
+    const data = await res.json();
+    renderQuestions(data.questions);
+    startTimer();
+  } catch (err) {
+    console.error("Error loading questions:", err);
+    alert("Backend server not responding.");
+  }
+}
+
+function renderQuestions(questionsList) {
+  const submitDiv = form.querySelector(".actions");
+
+  questionsList.forEach((qObj) => {
+    const qNum = `q${qObj.order}`;
+    const fieldset = document.createElement("fieldset");
+    fieldset.className = "question";
+    fieldset.dataset.question = qNum;
+
+    const legend = document.createElement("legend");
+    legend.innerHTML = `<span class="qnum">Q${qObj.order}</span> ${qObj.question}`;
+    fieldset.appendChild(legend);
+
+    if (qObj.topic) {
+      const topicTag = document.createElement("p");
+      topicTag.className = "topic-tag";
+      topicTag.textContent = `Topic: ${qObj.topic}`;
+      fieldset.appendChild(topicTag);
+    }
+
+    const optionsDiv = document.createElement("div");
+    optionsDiv.className = "options";
+
+    qObj.options.forEach((optText, optIdx) => {
+      const optLetter = String.fromCharCode(65 + optIdx); // A, B, C, D
+      const label = document.createElement("label");
+      label.className = "option";
+
+      const input = document.createElement("input");
+      input.type = "radio";
+      input.name = qNum;
+      input.value = optText;
+
+      const span = document.createElement("span");
+      span.textContent = `${optLetter}. ${optText}`;
+
+      label.appendChild(input);
+      label.appendChild(span);
+      optionsDiv.appendChild(label);
+    });
+
+    fieldset.appendChild(optionsDiv);
+    form.insertBefore(fieldset, submitDiv);
+  });
+}
+
+loadExamQuestions();
+
+// ---------- 2-minute countdown timer ----------
+function formatTime(totalSeconds) {
+  const mins = String(Math.floor(totalSeconds / 60)).padStart(2, "0");
+  const secs = String(totalSeconds % 60).padStart(2, "0");
+  return `${mins}:${secs}`;
+}
+
+function stopTimer() {
+  if (timerId !== null) {
+    window.clearInterval(timerId);
+    timerId = null;
+  }
+}
+
+function startTimer() {
+  let remaining = EXAM_DURATION_SECONDS;
+
+  timerBox.hidden = false;
+  timerBox.classList.remove("warning", "expired");
+  timerLabel.textContent = "Time Left";
+  timerValue.textContent = formatTime(remaining);
+  stopTimer();
+
+  timerId = window.setInterval(() => {
+    remaining -= 1;
+    timerValue.textContent = formatTime(Math.max(0, remaining));
+
+    if (remaining <= 30 && remaining > 0) {
+      timerBox.classList.add("warning");
+    }
+
+    if (remaining <= 0) {
+      stopTimer();
+      timerBox.classList.remove("warning");
+      timerBox.classList.add("expired");
+      timerLabel.textContent = "Time Up";
+      submitExam(true); // auto-submit
+    }
+  }, 1000);
+}
+
+// ---------- Submit (manual or automatic) ----------
+function lockExam() {
+  submitBtn.disabled = true;
+  form.querySelectorAll("input").forEach((input) => {
+    input.disabled = true;
+  });
+}
+
+function unlockExam() {
+  submitBtn.disabled = false;
+  form.querySelectorAll("input").forEach((input) => {
+    input.disabled = false;
+  });
+}
+
+form.addEventListener("submit", (event) => {
+  event.preventDefault();
+  submitExam(false);
+});
+
+async function submitExam(isAuto) {
+  if (isSubmitting || examCompleted) return;
+  isSubmitting = true;
+  stopTimer();
+  lockExam();
+
+  // Collect user selected answers (disabled inputs keep their checked value)
+  const userAnswers = {};
+  form.querySelectorAll(".question").forEach((fieldset) => {
+    const checked = fieldset.querySelector("input:checked");
+    if (checked) {
+      userAnswers[fieldset.dataset.question] = checked.value;
     }
   });
 
-  const score = Number((correct - wrong * WRONG_PENALTY).toFixed(2));
-  const percent = Math.round((score / TOTAL_QUESTIONS) * 10000) / 100;
-  const grade = getGrade(percent);
+  try {
+    const res = await fetch("/api/submit-exam", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        hall_ticket: hallTicket,
+        answers: userAnswers
+      })
+    });
 
-  // Hide the question paper and show only the result
+    if (!res.ok) {
+      throw new Error("Submission failed");
+    }
+
+    const data = await res.json();
+    examCompleted = true;
+    timerBox.hidden = true;
+    showResult(data.score, data.percent, data.grade, isAuto);
+  } catch (err) {
+    console.error("Submission error:", err);
+    alert(
+      isAuto
+        ? "Time is up, but auto-submit failed. Please click Submit."
+        : "Could not reach backend to submit answers."
+    );
+    unlockExam();
+    isSubmitting = false;
+  }
+}
+
+function showResult(score, percent, grade, isAuto = false) {
   instructions.hidden = true;
   form.hidden = true;
 
@@ -82,16 +227,17 @@ function checkAnswers() {
 
   const studentLine = document.createElement("p");
   studentLine.className = "result-student";
-  studentLine.textContent = studentName ? `Student: ${studentName}` : "Student";
-  studentLine.hidden = !studentName;
+  studentLine.textContent = `Student: ${studentName} (${hallTicket})`;
 
   const greetingLine = document.createElement("p");
   greetingLine.className = "result-greeting";
-  greetingLine.textContent = getGreeting(percent);
+  greetingLine.textContent = isAuto
+    ? "Time is up! Your answers were submitted automatically."
+    : getGreeting(percent);
 
   const marksLine = document.createElement("p");
   marksLine.className = "result-marks";
-  marksLine.textContent = `Marks Obtained: ${score} / ${TOTAL_QUESTIONS}`;
+  marksLine.textContent = `Marks Obtained: ${score} / 25 (Net)`;
 
   const percentLine = document.createElement("p");
   percentLine.className = "result-percent";
@@ -147,8 +293,3 @@ function checkAnswers() {
   resultBox.appendChild(scale);
   resultBox.scrollIntoView({ behavior: "smooth", block: "center" });
 }
-
-form.addEventListener("submit", (event) => {
-  event.preventDefault();
-  checkAnswers();
-});

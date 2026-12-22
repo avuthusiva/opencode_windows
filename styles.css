@@ -31,6 +31,50 @@ body {
   line-height: 1.55;
 }
 
+/* Exam timer — fixed at top right while scrolling */
+.timer-box {
+  position: fixed;
+  top: 16px;
+  right: 16px;
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 118px;
+  padding: 8px 16px;
+  background: var(--card);
+  border: 2px solid var(--primary);
+  border-radius: 12px;
+  box-shadow: 0 6px 20px rgba(28, 36, 52, 0.16);
+  color: var(--primary-dark);
+}
+
+.timer-label {
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.timer-value {
+  font-size: 1.5rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.2;
+}
+
+.timer-box.warning {
+  border-color: #e04f4f;
+  color: var(--wrong-ink);
+  background: var(--wrong-bg);
+}
+
+.timer-box.expired {
+  border-color: var(--wrong-ink);
+  color: #fff;
+  background: var(--wrong-ink);
+}
+
 /* Header */
 .hero {
   background: linear-gradient(135deg, #2f5bea, #6a3df0);
@@ -239,6 +283,15 @@ body {
   margin-right: 8px;
   font-size: 0.85rem;
   font-weight: 700;
+}
+
+.topic-tag {
+  margin: 0 0 12px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
 }
 
 .options {

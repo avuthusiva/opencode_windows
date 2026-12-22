@@ -11,7 +11,7 @@
     <div class="hero-inner">
       <span class="badge">Class 10 · Mathematics</span>
       <h1>Student Login</h1>
-      <p class="subtitle">Enter your name to start the practice test.</p>
+      <p class="subtitle">Provide your details to start the practice test.</p>
     </div>
   </header>
 
@@ -19,62 +19,49 @@
     <section class="login-card" aria-label="Student login">
       <form id="login-form" novalidate>
         <div class="form-field">
-          <label for="student-name">Student Name</label>
-          <input
-            type="text"
-            id="student-name"
-            name="student-name"
-            placeholder="Enter your full name"
-            autocomplete="name"
-            required
-          />
-          <p id="name-error" class="login-error" role="alert" hidden>
-            Please enter your name to start the test.
-          </p>
+          <label for="student-name">Full Name</label>
+          <input type="text" id="student-name" name="student-name" placeholder="John Doe" required />
         </div>
+
+        <div class="form-field">
+          <label for="hall-ticket">Hall Ticket Number</label>
+          <input type="text" id="hall-ticket" name="hall-ticket" placeholder="HT12345" required />
+          <p class="field-hint">Min. 5 characters</p>
+        </div>
+
+        <div class="form-field">
+          <label for="email-id">Email ID</label>
+          <input type="email" id="email-id" name="email-id" placeholder="john@example.com" required />
+        </div>
+
+        <p id="login-error" class="login-error" role="alert" hidden></p>
 
         <div class="exam-details">
           <h2>Exam Details</h2>
           <dl>
             <dt>Questions to answer</dt>
-            <dd>5 (all questions)</dd>
+            <dd>25 MCQs</dd>
             <dt>Marks per question</dt>
             <dd>1 mark</dd>
             <dt>Negative marking</dt>
-            <dd>0.33 marks deducted for every wrong answer</dd>
+            <dd>0.33 per wrong answer</dd>
+            <dt>Time limit</dt>
+            <dd>2 minutes (auto-submits)</dd>
             <dt>Total marks</dt>
-            <dd>5 marks</dd>
+            <dd>25 marks</dd>
           </dl>
 
           <table class="grade-scale">
             <caption>Grade Details</caption>
             <thead>
-              <tr>
-                <th scope="col">Grade</th>
-                <th scope="col">Percentage</th>
-              </tr>
+              <tr><th scope="col">Grade</th><th scope="col">Percentage</th></tr>
             </thead>
             <tbody>
-              <tr>
-                <td>A</td>
-                <td>70% and above</td>
-              </tr>
-              <tr>
-                <td>B</td>
-                <td>60% to 69%</td>
-              </tr>
-              <tr>
-                <td>C</td>
-                <td>50% to 59%</td>
-              </tr>
-              <tr>
-                <td>D</td>
-                <td>35% to 49%</td>
-              </tr>
-              <tr>
-                <td>Fail</td>
-                <td>Below 35%</td>
-              </tr>
+              <tr><td>A</td><td>70% and above</td></tr>
+              <tr><td>B</td><td>60% to 69%</td></tr>
+              <tr><td>C</td><td>50% to 59%</td></tr>
+              <tr><td>D</td><td>35% to 49%</td></tr>
+              <tr><td>Fail</td><td>Below 35%</td></tr>
             </tbody>
           </table>
         </div>
