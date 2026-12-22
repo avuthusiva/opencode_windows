@@ -13,6 +13,19 @@ Build a simple "Exam Paper" web page where:
 4. Clicking **Check Answers** shows the score and marks right/wrong.
 5. A **Reset** button clears the answers.
 
+## Exam content (Class 10 Mathematics — 5 MCQs)
+
+Keep these answers in mind for the JavaScript step later; do not display them
+on the page itself.
+
+| Q# | Question | Options | Correct |
+|---|---|---|---|
+| 1 | If HCF(a, b) = 12 and a × b = 1800, then LCM(a, b) = ? | A) 150  B) 300  C) 3600  D) 120 | A |
+| 2 | The roots of x² − 5x + 6 = 0 are: | A) 2, 3  B) −2, −3  C) 1, 6  D) −1, −6 | A |
+| 3 | The distance between points (2, 3) and (4, 1) is: | A) √8  B) 8  C) √2  D) 4 | A |
+| 4 | sin 30° + cos 60° = ? | A) 1/2  B) 1  C) √3/2  D) 0 | B |
+| 5 | The probability of an event E is 0.65. Then P(not E) is: | A) 0.65  B) 0.35  C) 1.65  D) 0.5 | B |
+
 ## Files
 
 | File | Purpose |
