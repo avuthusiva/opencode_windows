@@ -41,7 +41,7 @@ on the page itself.
 
 1. **HTML first** — title, instructions, 5 questions with 4 options each, and a Submit button.
 2. **CSS next** — clean layout, spacing, readable fonts, responsive on laptop/mobile.
-3. **JS last** — store correct answers, calculate score on click, display result, reset.
+3. **JS last** — store correct answers, calculate score on click, display result.
 4. **Git checkpoint** — after each working step, run `git status`, review diff, make a small commit.
 
 ## Acceptance Criteria
