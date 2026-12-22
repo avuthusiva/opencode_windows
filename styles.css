@@ -117,11 +117,13 @@ body {
   border-radius: var(--radius);
   padding: 26px 28px 28px;
   box-shadow: 0 10px 30px rgba(28, 36, 52, 0.08);
+  text-align: center;
 }
 
 .form-field {
   display: flex;
   flex-direction: column;
+  align-items: center;
   gap: 6px;
   margin-bottom: 18px;
 }
@@ -129,9 +131,12 @@ body {
 .form-field label {
   font-weight: 600;
   font-size: 0.95rem;
+  text-align: center;
 }
 
 .form-field input {
+  width: 100%;
+  max-width: 420px;
   padding: 12px 14px;
   border: 1.5px solid var(--border);
   border-radius: 10px;
@@ -139,6 +144,11 @@ body {
   font-size: 1rem;
   color: var(--ink);
   background: #fff;
+  text-align: center;
+}
+
+.login-card .actions {
+  justify-content: center;
 }
 
 .form-field input:focus {
@@ -152,6 +162,7 @@ body {
   color: var(--wrong-ink);
   font-size: 0.9rem;
   font-weight: 600;
+  text-align: center;
 }
 
 .exam-details {
@@ -172,10 +183,11 @@ body {
 
 .exam-details dl {
   display: grid;
-  grid-template-columns: 1fr auto;
-  gap: 8px 14px;
+  grid-template-columns: 1fr;
+  gap: 3px;
   margin: 0 0 16px;
   font-size: 0.95rem;
+  text-align: center;
 }
 
 .exam-details dt {
@@ -183,9 +195,13 @@ body {
 }
 
 .exam-details dd {
-  margin: 0;
+  margin: 0 0 10px;
   font-weight: 700;
-  text-align: right;
+  text-align: center;
+}
+
+.exam-details dd:last-child {
+  margin-bottom: 0;
 }
 
 .login-card .grade-scale {
