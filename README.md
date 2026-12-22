@@ -51,6 +51,7 @@ on the page itself.
 - Submit hides instructions and questions, then shows: "Marks Obtained: X / 5", "Percentage: Y%", and the grade.
 - Grade rule: >= 70% = A, 60–69% = B, 50–59% = C, 35–49% = D, below 35% = Fail.
 - The result also shows the full grade scale, with the student's grade highlighted.
+- A friendly greeting is shown based on the percentage (>=70 excellent, 60–69 very good, 50–59 good, 35–49 keep practising, below 35 don't give up).
 - No per-question right/wrong highlighting is shown.
 - Submit clearly shows 0 / 5 if no answers are selected.
 - Refreshing the page restarts the test.

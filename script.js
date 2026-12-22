@@ -29,6 +29,14 @@ function getGrade(percent) {
   return "Fail";
 }
 
+function getGreeting(percent) {
+  if (percent >= 70) return "Excellent! You did a great job.";
+  if (percent >= 60) return "Very good! Keep up the good work.";
+  if (percent >= 50) return "Good job! A little more practice will make it even better.";
+  if (percent >= 35) return "Nice try! Keep practising to improve.";
+  return "Don't give up! Review the questions and try again.";
+}
+
 function checkAnswers() {
   let score = 0;
 
@@ -52,6 +60,10 @@ function checkAnswers() {
 
   const heading = document.createElement("h2");
   heading.textContent = "Your Result";
+
+  const greetingLine = document.createElement("p");
+  greetingLine.className = "result-greeting";
+  greetingLine.textContent = getGreeting(percent);
 
   const marksLine = document.createElement("p");
   marksLine.className = "result-marks";
@@ -103,6 +115,7 @@ function checkAnswers() {
   scale.appendChild(tbody);
 
   resultBox.appendChild(heading);
+  resultBox.appendChild(greetingLine);
   resultBox.appendChild(marksLine);
   resultBox.appendChild(percentLine);
   resultBox.appendChild(gradeLine);

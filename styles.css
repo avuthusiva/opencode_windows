@@ -237,9 +237,16 @@ body {
 }
 
 .result-screen h2 {
-  margin: 0 0 16px;
+  margin: 0 0 8px;
   font-size: 1.35rem;
   color: var(--ink);
+}
+
+.result-greeting {
+  margin: 0 0 16px;
+  font-size: 1.08rem;
+  font-weight: 600;
+  color: var(--primary-dark);
 }
 
 .result-marks {
