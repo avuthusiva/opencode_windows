@@ -11,7 +11,6 @@ const TOTAL_QUESTIONS = 5;
 
 const form = document.getElementById("exam-form");
 const resultBox = document.getElementById("result");
-const resetBtn = document.getElementById("reset-btn");
 
 function clearFeedback() {
   document.querySelectorAll(".question").forEach((fieldset) => {
@@ -109,11 +108,3 @@ form.addEventListener("change", () => {
   }
 });
 
-resetBtn.addEventListener("click", () => {
-  form.reset();
-  clearFeedback();
-  const firstQuestion = document.querySelector(".question");
-  if (firstQuestion) {
-    firstQuestion.scrollIntoView({ behavior: "smooth", block: "center" });
-  }
-});
